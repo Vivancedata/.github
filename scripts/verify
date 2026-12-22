@@ -72,6 +72,8 @@ mapfile -d '' scripts < <(git ls-files -z -- '*.sh' scripts/verify)
 echo "shellcheck: ${#scripts[@]} shell scripts"
 shellcheck "${scripts[@]}" || fail=1
 
+python3 scripts/agent_ratchet.py || fail=1
+
 mapfile -d '' workflows < <(git ls-files -z -- '.github/workflows/*.yml' '.github/workflows/*.yaml')
 echo "actionlint: ${#workflows[@]} workflow files"
 actionlint "${workflows[@]}" || fail=1
